@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fadli Achsan — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+      --accent: #7c3aed; --accent2: #06b6d4; --accent3: #f59e0b;
+      --text: #f1f0ff; --muted: #7c7a9a; --border: rgba(124,58,237,0.18);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9; opacity: 0.4; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 6vw; background: rgba(10,10,15,0.88); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: -0.03em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 6vw; position: relative; overflow: hidden; }
+    .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%); top: -100px; right: -150px; pointer-events: none; animation: pulse 6s ease-in-out infinite; }
+    .hero-glow2 { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%); bottom: 50px; left: 10%; pointer-events: none; animation: pulse 8s ease-in-out infinite reverse; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.1);opacity:0.7} }
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.3); color: #a78bfa; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.8rem; animation: fadeUp 0.6s ease both; }
+    .hero-tag::before { content: '●'; font-size: 0.6rem; color: #7c3aed; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem,6vw,5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 1.4rem; animation: fadeUp 0.6s 0.1s ease both; }
+    h1 .line2 { color: var(--accent); }
+    h1 .line3 { background: linear-gradient(90deg, var(--accent2), var(--accent3)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.4rem; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+    .btn-primary { background: var(--accent); color: white; padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(124,58,237,0.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.5); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: border-color 0.2s, background 0.2s; }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(124,58,237,0.07); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    .stats { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 6vw; display: flex; }
+    .stat { flex: 1; text-align: center; padding: 0.5rem 1rem; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    section { padding: 6rem 6vw; }
+    .section-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem,3.5vw,2.8rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.8rem; }
+    .section-sub { color: var(--muted); max-width: 500px; margin-bottom: 3rem; }
+
+    #about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-photo-frame { width: 100%; aspect-ratio: 4/5; border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent2)); padding: 3px; position: relative; }
+        .about-photo-inner {
+      width: 100%; height: 100%;
+      border-radius: 18px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      overflow: hidden;
+    }
+    .about-photo-inner img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 18px;
+    }
+    .about-badge { position: absolute; bottom: -1rem; right: -1rem; background: var(--accent3); color: #1a1a00; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.8rem; padding: 0.6rem 1.2rem; border-radius: 100px; }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-detail { margin-bottom: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+    .about-detail strong { color: var(--text); }
+    .skills-wrap { margin-top: 2rem; }
+    .skills-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-chip { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.85rem; border-radius: 6px; }
+
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; cursor: pointer; position: relative; }
+    .project-card::after { content: '🔍 Lihat Detail'; position: absolute; inset: 0; background: rgba(124,58,237,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; color: white; border-radius: 16px; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+    .project-card:hover::after { opacity: 1; }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,0.5); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+    .project-card.featured { grid-column: span 2; }
+    .project-preview { height: 220px; position: relative; overflow: hidden; }
+    .project-card.featured .project-preview { height: 280px; }
+    .browser-bar { height: 36px; background: #1e1e2a; display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.red{background:#ff5f57} .dot.yellow{background:#febc2e} .dot.green{background:#28c840}
+    .browser-url { flex:1; margin-left:8px; background:rgba(255,255,255,0.05); border-radius:4px; padding:3px 10px; font-size:0.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .project-screen { height: calc(100% - 36px); position: relative; overflow: hidden; }
+
+    /* Screen simulations */
+    .screen-absensi { background:#f5f5f5; padding:12px; }
+    .sim-sidebar { position:absolute;left:0;top:0;bottom:0;width:60px;background:#1a1a2e; }
+    .sim-main { margin-left:60px;padding:12px; }
+    .sim-header { height:14px;width:60%;background:#1565c0;border-radius:3px;margin-bottom:8px; }
+    .sim-table { background:white;border-radius:6px;overflow:hidden; }
+    .sim-row { height:18px;border-bottom:1px solid #eee;display:flex; }
+    .sim-row:first-child { background:#1976d2; }
+    .sim-cell { flex:1;margin:4px 6px;border-radius:2px;background:#e0e0e0; }
+    .sim-row:first-child .sim-cell { background:rgba(255,255,255,0.4); }
+    .sim-btn-row { display:flex;gap:6px;margin-bottom:8px; }
+    .sim-btn { height:18px;width:60px;border-radius:4px; }
+    .sim-btn.green{background:#4caf50} .sim-btn.red{background:#f44336}
+    .status-badge{width:40px;height:14px;border-radius:10px;} .badge-green{background:#4caf50} .badge-red{background:#f44336}
+    .screen-karyawan { background:#f0f0f0; }
+    .sim-modal-overlay { position:absolute;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center; }
+    .sim-modal { background:white;width:55%;border-radius:10px;padding:14px;box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+    .sim-modal-title{height:10px;width:40%;background:#333;border-radius:3px;margin-bottom:10px;}
+    .sim-field{margin-bottom:7px;} .sim-label{height:7px;width:25%;background:#888;border-radius:2px;margin-bottom:3px;} .sim-input{height:14px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;}
+    .sim-modal-btns{display:flex;justify-content:flex-end;gap:6px;margin-top:8px;} .sim-modal-btn{height:18px;width:45px;border-radius:5px;} .btn-cancel{background:#ddd} .btn-save{background:#4caf50}
+    .screen-personal{background:#f8f8f8;}
+    .sim-topbar{height:36px;background:#222;display:flex;align-items:center;padding:0 14px;} .sim-logo-box{width:40px;height:16px;background:#eee;border-radius:3px;margin-right:12px;} .sim-nav-items{display:flex;gap:10px;margin-left:auto;} .sim-nav-item{width:35px;height:9px;background:rgba(255,255,255,0.4);border-radius:2px;}
+    .sim-cards{display:flex;gap:8px;padding:14px;overflow:hidden;} .sim-card{flex:1;background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.1);min-width:0;} .sim-card-img{height:55px;} .img-blue{background:linear-gradient(135deg,#1565c0,#2196f3)} .img-orange{background:linear-gradient(135deg,#e65100,#ff9800)} .img-teal{background:linear-gradient(135deg,#006064,#00bcd4)} .img-dark{background:linear-gradient(135deg,#1a1a1a,#424242)} .sim-card-lines{padding:6px;} .sim-line{height:5px;background:#eee;border-radius:2px;margin-bottom:4px;} .sim-line.short{width:60%;}
+    .screen-tiktok{background:white;padding:14px;} .sim-title-bar{height:12px;width:50%;background:#333;border-radius:3px;margin:0 auto 10px;} .sim-coin-field{background:#f5f5f5;border:1px solid #ddd;border-radius:6px;height:22px;margin-bottom:6px;} .sim-coins-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;} .sim-coin-btn{height:24px;background:#f5f5f5;border:1px solid #ddd;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#333;gap:4px;} .coin-dot{width:10px;height:10px;border-radius:50%;background:#ffd700;box-shadow:0 0 4px rgba(255,215,0,0.6);} .sim-recharge-btn{height:24px;background:#1976d2;border-radius:6px;}
+    .screen-dashboard{background:#00bcd4;display:flex;align-items:center;justify-content:center;flex-direction:column;} .sim-dash-title{font-size:24px;font-weight:800;color:white;letter-spacing:-0.03em;margin-bottom:8px;} .sim-dash-card{background:white;width:65%;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,0.2);} .sim-social-btns{display:flex;gap:6px;justify-content:center;margin-bottom:10px;} .sim-social-btn{width:28px;height:28px;border-radius:50%;} .btn-fb{background:#1877f2} .btn-apple{background:#000} .btn-google{background:#ea4335} .sim-form-field{height:18px;background:#f5f5f5;border:1px solid #ddd;border-radius:5px;margin-bottom:6px;}
+
+    .project-info { padding: 1.4rem 1.6rem; }
+    .project-type { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.4rem; }
+    .project-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-tag { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); color: #a78bfa; font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 4px; }
+
+    /* ══ MODAL ══ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(5,5,10,0.9); backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center; padding: 2rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--surface); border: 1px solid rgba(124,58,237,0.3); border-radius: 22px;
+      width: 100%; max-width: 880px; max-height: 90vh; overflow-y: auto;
+      transform: translateY(32px) scale(0.96); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(124,58,237,0.08);
+      scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+    }
+    .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+
+    /* Gallery */
+    .modal-gallery {
+      position: relative; background: #08080f; border-radius: 20px 20px 0 0;
+      overflow: hidden; min-height: 380px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-track { display: flex; width: 100%; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .gallery-slide {
+      min-width: 100%; display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem 3rem; min-height: 380px;
+    }
+    .gallery-slide img {
+      max-width: 100%; max-height: 340px; border-radius: 14px;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.6); object-fit: contain;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .gallery-slide .placeholder {
+      width: 100%; max-width: 520px; height: 300px; border-radius: 14px;
+      background: linear-gradient(135deg, #1c1c28, #252336);
+      border: 1px solid rgba(124,58,237,0.2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .placeholder-icon { font-size: 3.5rem; }
+    .placeholder-label { color: var(--muted); font-size: 0.9rem; }
+    .gallery-arrows { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 1rem; pointer-events: none; }
+    .gallery-arrow { width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.15); color: white; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; pointer-events: all; transition: background 0.2s; }
+    .gallery-arrow:hover { background: var(--accent); }
+    .gallery-dots { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; }
+    .gallery-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.22); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .gallery-dot.on { background: var(--accent); transform: scale(1.35); }
+    .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1.5rem 1.5rem 0.8rem; font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+    /* Modal close */
+    .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: var(--text); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 20; }
+    .modal-close:hover { background: rgba(239,68,68,0.3); border-color: rgba(239,68,68,0.4); }
+
+    /* Modal body */
+    .modal-body { padding: 2rem 2.4rem 2.6rem; position: relative; }
+    .modal-type { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+    .modal-title { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.1rem; line-height: 1.2; }
+    .modal-desc { color: #bfbcd8; font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; }
+
+    .modal-section-label { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.85rem; }
+    .feature-list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+    .feature-item { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.92rem; color: #d0ccee; line-height: 1.5; }
+    .feature-icon { flex-shrink: 0; font-size: 1.05rem; margin-top: 0.05rem; }
+
+    .modal-tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .modal-tech-tag { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.28); color: #b8a8ff; font-size: 0.83rem; font-weight: 600; padding: 0.38rem 0.9rem; border-radius: 7px; }
+
+    .modal-meta { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; padding-top: 1.6rem; border-top: 1px solid var(--border); }
+    .meta-item .meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.3rem; }
+    .meta-item .meta-value { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+
+    #contact { background: var(--surface); }
+    .contact-wrap { max-width: 580px; margin: 0 auto; text-align: center; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .contact-link { display: flex; align-items: center; gap: 0.6rem; background: var(--bg); border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 10px; font-size: 0.9rem; font-weight: 500; transition: border-color 0.2s, transform 0.2s; }
+    .contact-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .contact-link svg { width: 18px; height: 18px; }
+    footer { padding: 2rem 6vw; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); }
+    .footer-logo { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--text); font-size: 1rem; }
+    .footer-logo span { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; }
+      .stats { flex-wrap: wrap; } .stat { min-width: 50%; }
+      section { padding: 4rem 5vw; }
+      .modal-box { border-radius: 16px; }
+      .modal-body { padding: 1.4rem 1.4rem 2rem; }
+      .modal-meta { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">MF<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Tersedia untuk proyek baru</div>
+    <h1>Muhammad Fadli<br><span class="line2">Achsan</span><br><span class="line3">Kurniawan</span></h1>
+    <p class="hero-desc">Mahasiswa Informatika & Web Developer dengan pengalaman membangun aplikasi enterprise, website personal, dan tools berbasis web yang siap digunakan.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">Lihat Proyek →</a>
+      <a href="#contact" class="btn-ghost">Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num" id="project-count">0</div>
+    <div class="stat-label">Proyek Selesai</div>
+  </div>
+  <div class="stat"><div class="stat-num">2th</div><div class="stat-label">Pengalaman Kerja</div></div>
+  <div class="stat"><div class="stat-num">2023</div><div class="stat-label">Angkatan Tel-U</div></div>
+  <div class="stat"><div class="stat-num">Full</div><div class="stat-label">Stack Developer</div></div>
+</div>
+
+<section id="about">
+  <div class="about-grid">
+    <div style="position:relative;">
+      <div class="about-photo-frame"><div class="about-photo-inner"><img src="fadli.png" alt=""></div></div>
+      <div class="about-badge">📍 Garut, Jawa Barat</div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Tentang Saya</div>
+      <h2 class="section-title">Dari SMK ke<br>Universitas Telkom</h2>
+      <p style="color:var(--muted);margin-bottom:1.4rem;font-size:0.95rem;">Saya Muhammad Fadli Achsan Kurniawan, mahasiswa Informatika angkatan 2023 di Universitas Telkom Indonesia, berusia 23 tahun, kelahiran Garut.</p>
+      <div class="about-detail">🎓 <strong>Pendidikan:</strong> SMK Negeri 1 Garut → Universitas Telkom Indonesia</div>
+      <div class="about-detail">💼 <strong>Pengalaman:</strong> 2 tahun sebagai Frontend Developer di Techno Infinity</div>
+      <div class="about-detail">🛠️ <strong>Fokus:</strong> Frontend Development + Backend Support</div>
+      <div class="about-detail">🌐 <strong>NIM:</strong> 103022300018</div>
+      <div class="skills-wrap">
+        <div class="skills-label">TECH STACK</div>
+        <div class="skills-list">
+          <span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">ASP.NET MVC</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">SQL Server</span>
+          <span class="skill-chip">Vue.js</span><span class="skill-chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-tag">Portofolio</div>
+  <h2 class="section-title">Proyek yang Pernah<br>Saya Kerjakan</h2>
+  <p class="section-sub">Klik setiap kartu untuk melihat screenshot asli dan detail lengkap proyek.</p>
+  <div class="projects-grid">
+    
+    <div class="project-card featured" onclick="openModal('absensi')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">localhost:7218/Absensi/Index</div></div>
+        <div class="project-screen screen-absensi">
+          <div class="sim-sidebar"></div>
+          <div class="sim-main">
+            <div class="sim-header"></div>
+            <div class="sim-btn-row"><div class="sim-btn green"></div><div class="sim-btn red"></div></div>
+            <div class="sim-table">
+              <div class="sim-row"><div class="sim-cell"></div><div class="sim-cell"></div><div class="sim-cell"></div><div class="sim-cell"></div></div>
+              <div class="sim-row" style="align-items:center;"><div class="sim-cell"></div><div class="sim-cell"></div><div class="sim-cell"></div><div class="sim-cell" style="display:flex;justify-content:center;padding:2px 0;"><div class="status-badge badge-red"></div></div></div>
+              <div class="sim-row" style="align-items:center;"><div class="sim-cell"></div><div class="sim-cell"></div><div class="sim-cell"></div><div class="sim-cell" style="display:flex;justify-content:center;padding:2px 0;"><div class="status-badge badge-green"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🏢 Aplikasi Kantor · Sistem Manajemen</div>
+        <div class="project-name">Aplikasi Etos Kerja — Sistem Absensi Karyawan</div>
+        <p class="project-desc">Sistem absensi digital perusahaan dengan Masuk Kerja, Selesai Kerja, pencarian karyawan, manajemen data, dan penggajian. Dibangun dengan ASP.NET MVC.</p>
+        <div class="tech-tags"><span class="tech-tag">ASP.NET MVC</span><span class="tech-tag">C#</span><span class="tech-tag">SQL Server</span><span class="tech-tag">Bootstrap</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('karyawan')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">localhost:7218/DataKaryawan/Index</div></div>
+        <div class="project-screen screen-karyawan">
+          <div class="sim-modal-overlay"><div class="sim-modal"><div class="sim-modal-title"></div><div class="sim-field"><div class="sim-label"></div><div class="sim-input"></div></div><div class="sim-field"><div class="sim-label"></div><div class="sim-input"></div></div><div class="sim-field"><div class="sim-label"></div><div class="sim-input"></div></div><div class="sim-modal-btns"><div class="sim-modal-btn btn-cancel"></div><div class="sim-modal-btn btn-save"></div></div></div></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🏢 Modul Kantor · CRUD</div>
+        <div class="project-name">Manajemen Data Karyawan</div>
+        <p class="project-desc">Modul CRUD karyawan dengan modal form Tambah, Edit, Hapus, dan validasi Role & Status.</p>
+        <div class="tech-tags"><span class="tech-tag">ASP.NET MVC</span><span class="tech-tag">Modal Form</span><span class="tech-tag">jQuery</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('personal')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">Website Fadli — 103022300018</div></div>
+        <div class="project-screen screen-personal">
+          <div class="sim-topbar"><div class="sim-logo-box"></div><div class="sim-nav-items"><div class="sim-nav-item"></div><div class="sim-nav-item"></div><div class="sim-nav-item"></div></div></div>
+          <div class="sim-cards"><div class="sim-card"><div class="sim-card-img img-blue"></div><div class="sim-card-lines"><div class="sim-line"></div><div class="sim-line short"></div></div></div><div class="sim-card"><div class="sim-card-img img-orange"></div><div class="sim-card-lines"><div class="sim-line"></div><div class="sim-line short"></div></div></div><div class="sim-card"><div class="sim-card-img img-teal"></div><div class="sim-card-lines"><div class="sim-line"></div><div class="sim-line short"></div></div></div><div class="sim-card"><div class="sim-card-img img-dark"></div><div class="sim-card-lines"><div class="sim-line"></div><div class="sim-line short"></div></div></div></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🌐 Website Pribadi · Tugas Kuliah</div>
+        <div class="project-name">Website Koleksi — Fadli Personal Site</div>
+        <p class="project-desc">Website multi-halaman: Koleksi (HTML, CSS, JS, Informatika) + halaman profil + sistem login/logout.</p>
+        <div class="tech-tags"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('tiktok')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">E:/kerjaan/deri-web/index.html</div></div>
+        <div class="project-screen screen-tiktok">
+          <div class="sim-title-bar"></div>
+          <div class="sim-coin-field"></div><div class="sim-coin-field"></div>
+          <div class="sim-coins-grid"><div class="sim-coin-btn"><div class="coin-dot"></div>13</div><div class="sim-coin-btn"><div class="coin-dot"></div>65</div><div class="sim-coin-btn"><div class="coin-dot"></div>130</div><div class="sim-coin-btn"><div class="coin-dot"></div>199</div><div class="sim-coin-btn"><div class="coin-dot"></div>330</div><div class="sim-coin-btn"><div class="coin-dot"></div>400</div></div>
+          <div class="sim-recharge-btn"></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🎵 Project Freelance · Tools</div>
+        <div class="project-name">Form Top-Up Koin TikTok</div>
+        <p class="project-desc">Web form top-up koin TikTok: pilih paket, bayar, download Excel. Dibuat untuk teman.</p>
+        <div class="tech-tags"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Excel Export</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('dashboard')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">127.0.0.1:5500/#</div></div>
+        <div class="project-screen screen-dashboard">
+          <div class="sim-dash-title">Welcome!</div>
+          <div class="sim-dash-card"><div class="sim-social-btns"><div class="sim-social-btn btn-fb"></div><div class="sim-social-btn btn-apple"></div><div class="sim-social-btn btn-google"></div></div><div class="sim-form-field"></div><div class="sim-form-field"></div><div class="sim-form-field"></div></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">📊 Dashboard · Sistem Perusahaan</div>
+        <div class="project-name">SKIP Dashboard — Register & Login System</div>
+        <p class="project-desc">Dashboard autentikasi modern dengan social login (Facebook, Apple, Google) dan form manual.</p>
+        <div class="tech-tags"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Auth System</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('risk_app')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">pertamina-jasindo.risk</div></div>
+        <div class="project-screen" style="background: linear-gradient(135deg, #7c3aed, #06b6d4); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 3.5rem;">🛡️</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🛡️ Risk Management</div>
+        <div class="project-name">Risk App — Pertamina & Jasindo</div>
+        <p class="project-desc">Aplikasi mitigasi risiko operasional sektor energi dan asuransi.</p>
+        <div class="tech-tags"><span class="tech-tag">Enterprise</span><span class="tech-tag">Risk Logic</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('puskes_tni')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">puskes.tni.mil.id</div></div>
+        <div class="project-screen" style="background: linear-gradient(135deg, #06b6d4, #10b981); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 3.5rem;">🏥</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🏥 Healthcare Dashboard</div>
+        <div class="project-name">Dashboard Puskes TNI</div>
+        <p class="project-desc">Sistem monitoring kesehatan terpusat tenaga medis TNI.</p>
+        <div class="tech-tags"><span class="tech-tag">Data Vis</span><span class="tech-tag">Dashboard</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('grc_proxsis')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">proxsis-grc.com</div></div>
+        <div class="project-screen" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 3.5rem;">⚖️</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">⚖️ Governance</div>
+        <div class="project-name">GRC System — Proxsis East</div>
+        <p class="project-desc">Sistem Governance, Risk, & Compliance untuk standar bisnis.</p>
+        <div class="tech-tags"><span class="tech-tag">Compliance</span><span class="tech-tag">GRC</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('unjani')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">unjani.ac.id</div></div>
+        <div class="project-screen" style="background: linear-gradient(135deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 3.5rem;">🎓</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🎓 Education System</div>
+        <div class="project-name">Sistem Informasi Unjani</div>
+        <p class="project-desc">Modul akademik untuk Universitas Ahmad Yani Cimahi.</p>
+        <div class="tech-tags"><span class="tech-tag">Education</span><span class="tech-tag">Web App</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal('admiral_full')">
+      <div class="project-preview">
+        <div class="browser-bar"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div><div class="browser-url">admirallines.com</div></div>
+        <div class="project-screen" style="background: linear-gradient(135deg, #1e293b, #475569); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 3.5rem;">🚢</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">🚢 Marine & Logistics</div>
+        <div class="project-name">Admiral Lines (2021-2022)</div>
+        <p class="project-desc">Sistem Akunting, Authority, dan Sarana Operasi (Sarops).</p>
+        <div class="tech-tags"><span class="tech-tag">Logistics</span><span class="tech-tag">Accounting</span></div>
+      </div>
+    </div><div class="project-card" onclick="openModal('etos_update')">
+      
+  <div class="project-card" onclick="openModal('Amelia')">
+  <div class="project-preview">
+    <div style="position: absolute; top: 10px; right: 10px; background: #f59e0b; color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+      🚧 IN DEVELOPMENT
+    </div>
+    
+    <div class="browser-bar">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <div class="browser-url">personal.site/amelia</div>
+    </div>
+    <div class="project-screen" style="background: linear-gradient(135deg, #1e293b, #f59e0b); display: flex; align-items: center; justify-content: center;">
+      <span style="font-size: 3.5rem;">🏗️</span>
+    </div>
+  </div>
+  <div class="project-info">
+    <div class="project-type">🏗️ Web Application</div>
+    <div class="project-name">Website Amelia</div>
+    <p class="project-desc">Website pribadi dengan desain eksklusif dan fitur responsif.</p>
+    <div class="tech-tags">
+      <span class="tech-tag">HTML</span>
+      <span class="tech-tag">CSS</span>
+      <span class="tech-tag">JS</span>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-tag">Kontak</div>
+    <h2 class="section-title" style="margin-bottom:0.8rem;">Yuk Berkolaborasi!</h2>
+    <p class="section-sub" style="margin:0 auto 2.5rem;">Saya terbuka untuk proyek freelance, kolaborasi, dan diskusi seputar web development.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/muhammad-fadli-achsan-kurniawan-567925299/" target="_blank" class="contact-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a>
+      <a href="https://www.instagram.com/_xdlizz/" class="contact-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>Instagram</a>
+      <a href="https://github.com/fadliachsan27" class="contact-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
+      <a href="https://wa.me/6289602068058" target="_blank" class="contact-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.674.993 3.313 1.52 5.143 1.521 5.529 0 10.029-4.5 10.032-10.03.001-2.678-1.041-5.197-2.937-7.094-1.896-1.898-4.415-2.941-7.098-2.942-5.529 0-10.029 4.501-10.032 10.032-.001 1.891.48 3.13 1.433 4.753l-.982 3.584 3.69-.968-.247-.144zm11.362-7.394c-.312-.156-1.848-.913-2.131-1.017-.282-.104-.489-.156-.694.156-.205.312-.794 1.017-.974 1.225-.18.208-.359.234-.671.078-.312-.156-1.318-.486-2.51-1.549-.928-.827-1.554-1.849-1.737-2.161-.182-.312-.019-.481.137-.635.141-.138.312-.364.469-.546.156-.182.209-.312.312-.52.104-.208.052-.39-.026-.546-.078-.156-.694-1.673-.951-2.291-.25-.603-.504-.521-.694-.531-.18-.01-.385-.011-.591-.011-.206 0-.541.078-.823.39-.282.312-1.077 1.053-1.077 2.565s1.103 2.969 1.259 3.177c.156.208 2.171 3.315 5.258 4.646.735.316 1.307.505 1.753.647.737.234 1.409.201 1.94.121.591-.089 1.848-.755 2.11-.1.442.262.261.755.261 2.066 0 .313-.156.469-.312.625z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MF<span>.</span>Achsan</div>
+  <div>© 2026 · Muhammad Fadli Achsan Kurniawan · Universitas Telkom Indonesia</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div class="modal-gallery" id="modalGallery">
+      <div class="gallery-track" id="galleryTrack"></div>
+      <div class="gallery-arrows">
+        <button class="gallery-arrow" id="arrowPrev" onclick="slide(-1)">‹</button>
+        <button class="gallery-arrow" id="arrowNext" onclick="slide(1)">›</button>
+      </div>
+      <div class="gallery-dots" id="galleryDots"></div>
+      <div class="gallery-caption" id="galleryCaption"></div>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-type" id="mType"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-desc" id="mDesc"></div>
+      <div class="modal-section-label">FITUR UTAMA</div>
+      <div class="feature-list" id="mFeatures"></div>
+      <div class="modal-section-label">TEKNOLOGI YANG DIGUNAKAN</div>
+      <div class="modal-tech-tags" id="mTech"></div>
+      <div class="modal-section-label">INFO PROYEK</div>
+      <div class="modal-meta" id="mMeta"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  absensi: {
+    type: '🏢 Aplikasi Kantor · Sistem Manajemen',
+    title: 'Aplikasi Etos Kerja — Sistem Absensi Karyawan',
+    desc: 'Sistem absensi digital yang dibangun untuk manajemen kehadiran karyawan perusahaan secara real-time. Aplikasi enterprise berbasis web ini menggantikan absensi manual dengan pencatatan digital lengkap beserta riwayat, status, dan laporan.',
+    features: [
+      {i:'🟢', t:'Tombol Masuk Kerja & Selesai Kerja dengan timestamp otomatis'},
+      {i:'🔍', t:'Filter pencarian berdasarkan Nama Karyawan dan Waktu (dropdown)'},
+      {i:'📋', t:'Tabel Data Karyawan: ID, Nama, Tanggal & Waktu, Status berwarna'},
+      {i:'🏷️', t:'Badge status: Hijau untuk Masuk, Merah untuk Selesai Kerja'},
+      {i:'🗂️', t:'Navigasi sidebar: Absensi, Data Jobdesk, Data Karyawan, Penggajian'},
+      {i:'🔐', t:'Sistem login dengan tombol Logout di header aplikasi'},
+    ],
+    tech: ['ASP.NET MVC','C#','SQL Server','Bootstrap 5','jQuery','LINQ'],
+    meta: [{l:'Jenis',v:'Aplikasi Enterprise'},{l:'Platform',v:'Web (localhost:7218)'},{l:'Status',v:'✅ Selesai'},{l:'Role',v:'Full Stack'}],
+    imgs: [{src:'1.jpg'}],
+  },
+  karyawan: {
+    type: '🏢 Modul Kantor · CRUD',
+    title: 'Manajemen Data Karyawan',
+    desc: 'Modul manajemen karyawan yang terintegrasi dalam sistem Aplikasi Etos Kerja. Memungkinkan pengelolaan data pegawai secara lengkap dengan antarmuka yang intuitif menggunakan modal form.',
+    features: [
+      {i:'➕', t:'Modal form Tambah Karyawan: Nama, Email, Telepon, Role, Status'},
+      {i:'✏️', t:'Tombol Edit per baris untuk memperbarui data karyawan'},
+      {i:'🗑️', t:'Tombol Hapus dengan konfirmasi penghapusan data'},
+      {i:'📊', t:'Tabel daftar: ID, Nama, Status Aktif/Non-Aktif, tombol Aksi'},
+      {i:'🎛️', t:'Dropdown Role (Karyawan/Admin) dan Status (Aktif/Non-Aktif)'},
+      {i:'🔎', t:'Panel pencarian data karyawan berdasarkan nama atau tanggal'},
+    ],
+    tech: ['ASP.NET MVC','C#','SQL Server','Bootstrap Modal','jQuery AJAX'],
+    meta: [{l:'Jenis',v:'Modul CRUD'},{l:'Platform',v:'Web (localhost:7218)'},{l:'Status',v:'✅ Selesai'},{l:'Role',v:'Full Stack'}],
+    imgs: [{src:'2.jpg'}], 
+  },
+  personal: {
+    type: '🌐 Website Pribadi · Tugas Kuliah',
+    title: 'Website Koleksi — Fadli Personal Site',
+    desc: 'Website personal multi-halaman yang dibuat sebagai tugas mata kuliah Perancangan dan Pemrograman Web S1 Rekayasa Perangkat Lunak di Universitas Telkom Indonesia.',
+    features: [
+      {i:'🏠', t:'Halaman Home dengan navigasi ke semua halaman'},
+      {i:'🃏', t:'Halaman Koleksi: 4 kartu — Informatika, HTML5, CSS3, JavaScript'},
+      {i:'👤', t:'Halaman Informasi: foto profil, bio lengkap, riwayat kerja'},
+      {i:'🔐', t:'Sistem Login/Logout yang dinamis'},
+      {i:'📱', t:'Desain responsif dengan navbar sticky'},
+    ],
+    tech: ['HTML5','CSS3','JavaScript Vanilla','Flexbox/Grid','Responsive Design'],
+    meta: [{l:'Jenis',v:'Website Personal'},{l:'NIM',v:'103022300018'},{l:'Status',v:'✅ Selesai'},{l:'Role',v:'Frontend'}],
+    imgs: [
+      {src:'3.jpg'}, 
+      {src:'4.jpg'}
+    ],
+  },
+  tiktok: {
+    type: '🎵 Project Freelance · Tools Web',
+    title: 'Form Top-Up Koin TikTok',
+    desc: 'Proyek freelance untuk membantu bisnis top-up koin TikTok. Menyediakan form pemesanan lengkap dan ekspor data transaksi ke Excel.',
+    features: [
+      {i:'📝', t:'Input Tiktok Username dan Enter Code'},
+      {i:'🪙', t:'8 paket koin pilihan dengan ikon menarik'},
+      {i:'💳', t:'Pilihan Metode Pembayaran'},
+      {i:'📊', t:'Ekspor data transaksi langsung ke Excel'},
+    ],
+    tech: ['HTML5','CSS3','JavaScript','SheetJS (Excel Export)','CSS Grid'],
+    meta: [{l:'Jenis',v:'Freelance / Tools'},{l:'Klien',v:'Teman (Deri)'},{l:'Status',v:'✅ Selesai'},{l:'Role',v:'Frontend'}],
+    imgs: [{src:'5.jpg'}], 
+  },
+  dashboard: {
+    type: '📊 Dashboard · Sistem Perusahaan',
+    title: 'SKIP Dashboard — Register & Login System',
+    desc: 'Sistem autentikasi modern dengan social login (Facebook, Apple, Google) dan form manual untuk sistem internal perusahaan.',
+    features: [
+      {i:'🎨', t:'Background bertekstur cyan khas brand SKIP'},
+      {i:'🔑', t:'Register & Login via Social Media OAuth'},
+      {i:'📋', t:'Form manual dengan validasi'},
+      {i:'🔄', t:'Navigasi toggle antara Login dan Register'},
+    ],
+    tech: ['HTML5','CSS3','JavaScript','CSS Custom Properties','Flexbox'],
+    meta: [{l:'Jenis',v:'Dashboard / Auth'},{l:'Platform',v:'Web (127.0.0.1:5500)'},{l:'Status',v:'✅ Selesai'},{l:'Role',v:'Frontend'}],
+    imgs: [{src:'6.jpg'}],
+  },
+  risk_app: {
+    type: '🛡️ Risk Management',
+    title: 'Risk App — Pertamina & Jasindo (2022)',
+    desc: 'Pengembangan aplikasi manajemen risiko kolaboratif untuk sektor energi dan asuransi guna mitigasi risiko operasional.',
+    features: [
+      {i:'📊', t:'Analisis risiko kuantitatif & kualitatif'},
+      {i:'🤝', t:'Integrasi data antara Pertamina & Jasindo'}
+    ],
+    tech: ['Enterprise System', 'Risk Logic'],
+    meta: [{l:'Tahun',v:'2022'}, {l:'Klien',v:'Pertamina & Jasindo'}, {l:'Status',v:'✅ Selesai'}],
+    imgs: [{src:'none', cap:'🛡️', placeholder:'Risk App Project'}],
+  },
+  puskes_tni: {
+    type: '🏥 Healthcare Dashboard',
+    title: 'Dashboard Puskes TNI (2022)',
+    desc: 'Sistem monitoring kesehatan terpusat untuk Pusat Kesehatan TNI guna memantau kesiapan tenaga medis.',
+    features: [{i:'📡', t:'Visualisasi data kesehatan personel'}, {i:'📍', t:'Pemetaan fasilitas kesehatan'}],
+    tech: ['Data Visualization', 'Dashboard'],
+    meta: [{l:'Tahun',v:'2022'}, {l:'Klien',v:'Puskes TNI'}, {l:'Status',v:'✅ Selesai'}],
+    imgs: [{src:'none', cap:'🏥', placeholder:'Healthcare System'}],
+  },
+  grc_proxsis: {
+    type: '⚖️ Governance',
+    title: 'GRC System — Proxsis East (2022)',
+    desc: 'Sistem Governance, Risk, and Compliance (GRC) untuk standarisasi proses bisnis perusahaan.',
+    features: [{i:'📑', t:'Manajemen kebijakan'}, {i:'🔍', t:'Tracking kepatuhan regulasi'}],
+    tech: ['GRC Framework', 'Workflow'],
+    meta: [{l:'Tahun',v:'2022'}, {l:'Klien',v:'Proxsis East'}, {l:'Status',v:'✅ Selesai'}],
+    imgs: [{src:'none', cap:'⚖️', placeholder:'GRC Proxsis'}],
+  },
+  unjani: {
+    type: '🎓 Education System',
+    title: 'Sistem Informasi Unjani (2022)',
+    desc: 'Modul sistem akademik untuk Universitas Ahmad Yani Cimahi.',
+    features: [{i:'🏫', t:'Manajemen data mahasiswa'}, {i:'📝', t:'Administrasi kampus'}],
+    tech: ['Academic System', 'Web App'],
+    meta: [{l:'Tahun',v:'2022'}, {l:'Klien',v:'Unjani Cimahi'}, {l:'Status',v:'✅ Selesai'}],
+    imgs: [{src:'none', cap:'🎓', placeholder:'Unjani System'}],
+  },
+  admiral_full: {
+    type: '🚢 Marine & Logistics',
+    title: 'PT. Admiral Lines (2021-2022)',
+    desc: 'Pengembangan berkelanjutan untuk sistem Akunting, Authority, dan Sarana Operasi (Sarops).',
+    features: [
+      {i:'💰', t:'Accounting & Authority System (2022)'},
+      {i:'⚓', t:'Sarops Fleet Management (2022)'},
+      {i:'📊', t:'Accounting Module (2021)'}
+    ],
+    tech: ['Logistics System', 'Financial App'],
+    meta: [{l:'Tahun',v:'2021-2022'}, {l:'Klien',v:'PT. Admiral Lines'}, {l:'Status',v:'✅ Selesai'}],
+    imgs: [{src:'none', cap:'🚢', placeholder:'Admiral Lines Project'}],
+  },
+  Amelia: {
+    type: '🏗️ On Progress · Web App',
+    title: 'Website Amelia (2026)',
+    desc: 'Website personal yang dirancang khusus dengan fitur interaktif dan tampilan responsif untuk kebutuhan personal branding.',
+    features: [
+      {i:'🎨', t:'Desain UI/UX yang dipersonalisasi'},
+      {i:'📱', t:'Optimasi tampilan mobile-first (Responsive)'},
+      {i:'✨', t:'Animasi interaktif modern'}
+    ],
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    meta: [
+      {l:'Tahun', v:'2026'},
+      {l:'Status', v:'⏳ Tahap Pengembangan'},
+      {l:'Role', v:'Lead Developer'}
+    ],
+    // Jika ada gambarnya (pastikan file 7.jpg ada di folder)
+    imgs: [{src:'7.jpg', cap:'Preview Website Amelia', placeholder: 'Website Amelia'}],
+  },
+};
+
+let activeKey = null, curSlide = 0;
+
+function openModal(key) {
+  activeKey = key; 
+  curSlide = 0;
+  const p = DATA[key];
+  if (!p) return;
+
+  const track = document.getElementById('galleryTrack');
+  track.innerHTML = '';
+  
+  p.imgs.forEach(img => {
+    const slide = document.createElement('div');
+    slide.className = 'gallery-slide';
+    
+    // Cek jika src adalah 'none' atau file tidak ditemukan
+    if (img.src === 'none' || !img.src) {
+      slide.innerHTML = `
+        <div class="placeholder" style="width:100%; height:300px; border-radius:20px; background:linear-gradient(135deg, #1c1c28, #13131a); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; border: 1px dashed var(--accent);">
+          <div style="font-size:5rem;">${img.cap || '🏗️'}</div>
+          <div style="font-weight:700; opacity:0.8; color: var(--accent2);">${img.placeholder || 'Dalam Pengembangan'}</div>
+        </div>
+      `;
+    } else {
+      const el = document.createElement('img');
+      el.src = img.src; 
+      el.alt = img.cap || p.title;
+      // Tambahkan proteksi jika gambar gagal load (munculkan placeholder)
+      el.onerror = function() {
+        this.parentElement.innerHTML = `<div class="placeholder" style="width:100%; height:300px; display:flex; align-items:center; justify-content:center; background:#1c1c28; border-radius:20px;"><span>🖼️ Gambar Belum Tersedia</span></div>`;
+      };
+      slide.appendChild(el);
+    }
+    track.appendChild(slide);
+  });
+
+  // Update Konten Teks
+  document.getElementById('mType').textContent = p.type;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mFeatures').innerHTML = p.features.map(f => `<div class="feature-item"><span class="feature-icon">${f.i}</span><span>${f.t}</span></div>`).join('');
+  document.getElementById('mTech').innerHTML = p.tech.map(t => `<span class="modal-tech-tag">${t}</span>`).join('');
+  document.getElementById('mMeta').innerHTML = p.meta.map(m => `<div class="meta-item"><div class="meta-label">${m.l}</div><div class="meta-value">${m.v}</div></div>`).join('');
+
+  // Tampilkan Modal
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Warna khusus untuk status pengembangan
+  setTimeout(() => {
+    const metaValues = document.querySelectorAll('.meta-value');
+    metaValues.forEach(el => {
+      if (el.textContent.includes('Tahap Pengembangan')) {
+        el.style.color = '#f59e0b';
+        el.style.fontWeight = '800';
+        el.style.textShadow = '0 0 10px rgba(245, 158, 11, 0.3)';
+      }
+    });
+  }, 50); // Timeout kecil untuk memastikan DOM sudah dirender
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target.id === 'modalOverlay') closeModal();
+}
+
+function goTo(i) {
+  const p = DATA[activeKey];
+  curSlide = (i + p.imgs.length) % p.imgs.length;
+  document.getElementById('galleryTrack').style.transform = `translateX(-${curSlide*100}%)`;
+  document.querySelectorAll('.gallery-dot').forEach((d,j) => d.classList.toggle('on', j===curSlide));
+  updateCaption();
+}
+
+function slide(dir) { goTo(curSlide + dir); }
+
+function updateCaption() {
+  const p = DATA[activeKey];
+  if (p) document.getElementById('galleryCaption').textContent = p.imgs[curSlide]?.cap || '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+// Fungsi untuk menghitung jumlah proyek di variabel DATA
+function updateStatistics() {
+    const totalProjects = Object.keys(DATA).length;
+    const countElement = document.getElementById('project-count');
+    
+    if (countElement) {
+        // Menampilkan angka dengan tanda + (misal: 11+)
+        countElement.textContent = totalProjects;
+    }
+}
+
+// Jalankan fungsi saat halaman selesai dimuat
+document.addEventListener('DOMContentLoaded', updateStatistics);
+</script>
+</body>
+</html>
